@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """LIVE market-data feeder: real venue orderbooks -> arb-finder ingress.
 
-This is the production counterpart of market_data_feeder.py (which
-SIMULATES data for tests). It polls real books through
-iranian_exchanges_sdk -- therefore **Toman-normalized**, the same units
-the executor (market_maker/arb_executor.py) re-checks plans against. Feed
-the finder anything else and every plan dies at the executor's freshness
-gate, by design.
+It polls live books through iranian_exchanges_sdk and sends fiat prices in
+tomans. The finder uses these prices to evaluate triangular opportunities.
 
 ONE EXCHANGE PER FINDER INSTANCE: the finder's book stores are keyed by
 symbol only, so USDTIRT from two venues would overwrite each other. Run
