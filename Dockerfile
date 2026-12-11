@@ -14,7 +14,7 @@ COPY config.yaml ./
 
 RUN CGO_ENABLED=0 GOOS=linux go build -o arb-finder ./cmd/arb-finder
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates tzdata
 
